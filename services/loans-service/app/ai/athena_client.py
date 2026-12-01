@@ -9,7 +9,6 @@ import os
 import httpx
 from typing import Dict, Optional, List
 from dataclasses import dataclass
-from datetime import datetime
 
 
 ENV = os.getenv("ENV", "dev")

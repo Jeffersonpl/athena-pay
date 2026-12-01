@@ -5,7 +5,6 @@ PIX Transaction Entity - Aggregate Root
 from enum import Enum
 from datetime import datetime
 from typing import Optional
-from decimal import Decimal
 
 import sys
 sys.path.insert(0, '/Users/jeffersonleite/Projetos/Synoryx/athena-visual-patched-tested-v4-merged-PATCHED17 (1) 2/services/shared')

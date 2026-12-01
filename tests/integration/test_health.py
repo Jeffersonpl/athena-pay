@@ -5,10 +5,6 @@ Verifies all services are running and healthy.
 
 import pytest
 import httpx
-from conftest import (
-    ACCOUNTS_URL, PIX_URL, CARDS_URL, BOLETO_URL, WIRE_URL,
-    LOANS_URL, COMPLIANCE_URL, KYC_URL, AUDIT_URL, AI_URL
-)
 
 
 class TestHealthChecks:

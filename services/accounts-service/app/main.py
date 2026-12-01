@@ -8,7 +8,6 @@ import uuid
 import logging
 from datetime import datetime
 from typing import List, Optional
-from decimal import Decimal
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Depends, Query, Security

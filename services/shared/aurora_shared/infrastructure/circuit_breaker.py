@@ -6,8 +6,8 @@ import asyncio
 import time
 import logging
 from enum import Enum
-from typing import Optional, Callable, Any, TypeVar, Generic
-from dataclasses import dataclass, field
+from typing import Optional, Callable, Any, TypeVar
+from dataclasses import dataclass
 from functools import wraps
 from collections import deque
 from threading import Lock

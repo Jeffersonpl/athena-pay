@@ -3,9 +3,9 @@ Athena Compliance Service
 AML/KYC rules engine, transaction monitoring, and regulatory reporting
 Compliant with BACEN, COAF, and international AML standards
 """
-from fastapi import FastAPI, HTTPException, Query, BackgroundTasks
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -961,7 +961,6 @@ def generate_coaf_report(
     Generate COAF-compliant report
     """
     with SessionLocal() as session:
-        from sqlalchemy import func
 
         # Get alerts in period
         alerts = session.query(AMLAlert).filter(

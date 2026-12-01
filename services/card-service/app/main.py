@@ -8,27 +8,25 @@ import logging
 import hashlib
 import random
 from datetime import datetime, timedelta
-from typing import Optional, List
-from decimal import Decimal
+from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Depends, Query, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field
 import httpx
 
 from app.db import SessionLocal, ensure_schema
 from app.models import (
-    Card, CardTransaction, ThreeDS, CardInvoice, CardInvoiceItem,
-    CardDispute, CardNotification, MerchantBlock
+    Card, CardTransaction, ThreeDS, CardInvoice, CardDispute, MerchantBlock
 )
 from app.integrations.acquirer import (
     default_acquirer, AuthorizationRequest, CaptureRequest,
-    RefundRequest, TransactionStatus
+    RefundRequest
 )
 from app.integrations.threeds import (
     threeds_client, ThreeDSAuthRequest, DeviceChannel
 )
-from app.fraud import fraud_engine, FraudCheckRequest, FraudRiskLevel
+from app.fraud import fraud_engine, FraudCheckRequest
 
 # Logging
 logging.basicConfig(level=logging.INFO)

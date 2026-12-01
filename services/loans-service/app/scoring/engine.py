@@ -3,7 +3,7 @@ Credit Scoring Engine
 Internal scoring system based on account behavior and history
 """
 from dataclasses import dataclass
-from typing import Optional, Dict, List, Tuple
+from typing import Optional, Dict, List
 from datetime import datetime, timedelta
 import math
 

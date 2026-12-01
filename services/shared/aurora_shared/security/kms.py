@@ -22,9 +22,8 @@ import logging
 import hashlib
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from typing import Optional, Dict, Any
+from typing import Optional, Dict
 from enum import Enum
-from functools import lru_cache
 
 logger = logging.getLogger(__name__)
 
@@ -235,7 +234,7 @@ class AzureKMS(BaseKMS):
         if self._client is None:
             from azure.identity import DefaultAzureCredential
             from azure.keyvault.keys import KeyClient
-            from azure.keyvault.keys.crypto import CryptographyClient, EncryptionAlgorithm
+            from azure.keyvault.keys.crypto import CryptographyClient
 
             credential = DefaultAzureCredential()
             self._client = KeyClient(

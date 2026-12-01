@@ -2,8 +2,7 @@
 Boleto Barcode Generator
 Brazilian bank slip barcode and digitable line generation
 """
-from datetime import datetime, date
-from typing import Optional
+from datetime import date
 from dataclasses import dataclass
 
 
@@ -190,8 +189,8 @@ def parse_digitable_line(digitable_line: str) -> dict:
 
     # Extract fields
     field1 = clean[0:10]
-    field2 = clean[10:21]
-    field3 = clean[21:32]
+    _field2 = clean[10:21]  # not used: only bank, currency, due date and amount are extracted
+    _field3 = clean[21:32]
     field4 = clean[32:33]
     field5 = clean[33:47]
 

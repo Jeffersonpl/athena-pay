@@ -1,0 +1,10 @@
+# Shared lint config for every Python service and the test suites.
+target-version = "py312"
+line-length = 120
+extend-exclude = ["apps", "charts", "infra", "docker"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B006", "E722"]
+# Style-only rules the codebase does not follow yet, and SQLAlchemy idioms:
+# `column == False` / `== None` build SQL expressions and must NOT be rewritten to `not column` / `is None`.
+ignore = ["E701", "E702", "E711", "E712", "E741"]

@@ -31,11 +31,10 @@ import asyncio
 import logging
 from datetime import datetime, timedelta
 from typing import Optional, Dict, Any, List, Callable, Awaitable
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from enum import Enum
-from contextlib import asynccontextmanager
 
-from sqlalchemy import Column, String, Text, DateTime, Integer, Boolean, Index, Enum as SQLEnum
+from sqlalchemy import Column, String, Text, DateTime, Integer, Index
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.future import select
 from sqlalchemy.orm import declarative_base

@@ -17,7 +17,7 @@ Endpoints:
 - GET  /v1/requests/{id}             - Get request status
 """
 
-from fastapi import FastAPI, HTTPException, BackgroundTasks, Depends
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, EmailStr
 from typing import Optional, List, Dict, Any
@@ -26,10 +26,8 @@ from enum import Enum
 import uuid
 import json
 import hashlib
-import asyncio
 import logging
 import os
-from dataclasses import dataclass
 from io import BytesIO
 import zipfile
 
@@ -609,7 +607,7 @@ async def get_consents(user_id: str):
         "user_id": user_id,
         "consents": consents,
         "last_updated": datetime.utcnow().isoformat(),
-        "manage_url": f"https://app.athenapay.com.br/privacidade/consentimentos"
+        "manage_url": "https://app.athenapay.com.br/privacidade/consentimentos"
     }
 
 

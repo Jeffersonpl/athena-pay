@@ -6,8 +6,7 @@ import os
 import uuid
 import logging
 from datetime import datetime, date, timedelta
-from typing import Optional, List
-from decimal import Decimal
+from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Depends, Query, UploadFile, File, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,7 +15,7 @@ from pydantic import BaseModel, Field, validator
 import httpx
 
 from app.db import SessionLocal, ensure_schema
-from app.models import Boleto, BoletoRemittance, BoletoReturn, BoletoHistory, BoletoConfig
+from app.models import Boleto, BoletoReturn, BoletoHistory, BoletoConfig
 from app.barcode import (
     generate_barcode, generate_digitable_line, parse_digitable_line,
     validate_barcode, validate_digitable_line, BoletoParams
@@ -514,7 +513,7 @@ async def pay_boleto(payment: BoletoPayRequest, db=Depends(get_db)):
         if not boleto:
             # Parse the digitable line to get info
             try:
-                parsed = parse_digitable_line(payment.digitable_line)
+                parse_digitable_line(payment.digitable_line)  # validates the line
                 # For external boletos, we would integrate with the bank
                 # For now, return an error
                 raise HTTPException(
@@ -564,7 +563,7 @@ async def pay_boleto(payment: BoletoPayRequest, db=Depends(get_db)):
 
     add_history(db, boleto.id, previous_status, "PAID", "API",
                 reference=payment.payer_account_id,
-                reason=f"Payment via Athena Pay")
+                reason="Payment via Athena Pay")
 
     logger.info(f"Boleto paid: {boleto.id} - R$ {total_amount}")
 

@@ -5,10 +5,9 @@ Integrates with external face validation project
 """
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, Query
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timedelta
-from decimal import Decimal
 import uuid
 import hashlib
 import base64

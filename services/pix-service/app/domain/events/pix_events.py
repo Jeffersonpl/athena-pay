@@ -4,7 +4,6 @@ PIX Domain Events
 
 from dataclasses import dataclass, field
 from typing import Optional
-from datetime import datetime
 
 import sys
 sys.path.insert(0, '/Users/jeffersonleite/Projetos/Synoryx/athena-visual-patched-tested-v4-merged-PATCHED17 (1) 2/services/shared')

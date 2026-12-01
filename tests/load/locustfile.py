@@ -20,7 +20,6 @@ Usage:
 
 import random
 import uuid
-import json
 from datetime import datetime, timedelta
 from locust import HttpUser, task, between, tag, events
 from locust.runners import MasterRunner
@@ -381,7 +380,7 @@ class CombinedUser(AthenaUser):
             f"/accounts/{self.account_id}/balance",
             headers=self._headers(),
             name="[Combined] Check Balance"
-        ) as response:
+        ):
             pass
 
     @task(10)
@@ -391,7 +390,7 @@ class CombinedUser(AthenaUser):
             f"/pix/statement?account_id={self.account_id}&limit=20",
             headers=self._headers(),
             name="[Combined] List Transactions"
-        ) as response:
+        ):
             pass
 
     @task(5)
@@ -410,7 +409,7 @@ class CombinedUser(AthenaUser):
             json=payload,
             headers=self._headers(),
             name="[Combined] Send PIX"
-        ) as response:
+        ):
             pass
 
     @task(3)
@@ -428,7 +427,7 @@ class CombinedUser(AthenaUser):
             json=payload,
             headers=self._headers(),
             name="[Combined] Generate QR"
-        ) as response:
+        ):
             pass
 
 

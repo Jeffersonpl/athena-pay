@@ -3,7 +3,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from jose import jwt
-import httpx, os, io, datetime
+import httpx
+import os
+import io
+import datetime
 ISSUER=os.getenv("JWT_ISSUER","http://keycloak:8080/realms/athena")
 ACCOUNTS_URL=os.getenv("ACCOUNTS_URL","http://accounts-service:8080")
 app=FastAPI(title="statement-service",version="HMLPROD")

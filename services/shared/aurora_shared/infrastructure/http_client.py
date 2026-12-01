@@ -5,13 +5,13 @@ Resilient HTTP client with retry, circuit breaker, and observability
 import asyncio
 import time
 import logging
-from typing import Optional, Dict, Any, List, Union
+from typing import Optional, Dict, Any, List
 from dataclasses import dataclass, field
 from enum import Enum
 
 import httpx
 
-from .circuit_breaker import CircuitBreaker, CircuitBreakerConfig, CircuitBreakerOpen
+from .circuit_breaker import CircuitBreaker, CircuitBreakerConfig
 from .logging import correlation_id_var
 from .metrics import metrics
 

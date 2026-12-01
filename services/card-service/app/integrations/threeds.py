@@ -5,9 +5,7 @@ Authentication for e-commerce transactions
 import os
 import uuid
 import logging
-import random
 import base64
-from datetime import datetime, timedelta
 from typing import Optional, Dict, Any
 from dataclasses import dataclass
 from enum import Enum
