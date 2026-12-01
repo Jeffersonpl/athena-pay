@@ -9,13 +9,13 @@ Security Features:
 - Security Headers (OWASP recommendations)
 """
 
-from fastapi import FastAPI, Request, HTTPException, Depends
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.middleware.base import BaseHTTPMiddleware
 from pydantic import BaseModel, Field, validator
-from typing import Optional, List
-from datetime import datetime, timedelta
+from typing import Optional
+from datetime import datetime
 import httpx
 import os
 import hashlib
@@ -23,7 +23,6 @@ import time
 import logging
 import redis.asyncio as redis
 from dataclasses import dataclass
-from enum import Enum
 
 # =============================================================================
 # CONFIGURATION

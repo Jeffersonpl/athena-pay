@@ -7,7 +7,6 @@ Real STR integration requires RSFN connection and digital certificates.
 """
 import os
 import uuid
-import httpx
 from datetime import datetime
 from typing import Optional
 from dataclasses import dataclass

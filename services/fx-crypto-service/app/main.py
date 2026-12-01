@@ -1,6 +1,8 @@
 from fastapi import FastAPI, HTTPException, Header, Request
 from fastapi.middleware.cors import CORSMiddleware
-import os, hmac, hashlib
+import os
+import hmac
+import hashlib
 app=FastAPI(title="fx-crypto-service",version="HMLPROD")
 app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 COINBASE_SECRET=os.getenv("COINBASE_COMMERCE_WEBHOOK_SECRET","changeme")

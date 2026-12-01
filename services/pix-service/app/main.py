@@ -10,10 +10,9 @@ import io
 import base64
 from datetime import datetime, timedelta
 from typing import Optional, List
-from decimal import Decimal
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Depends, Query, BackgroundTasks, Request, Security
+from fastapi import FastAPI, HTTPException, Depends, Query, BackgroundTasks, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.openapi.utils import get_openapi
@@ -24,31 +23,18 @@ import httpx
 from app.db import SessionLocal, ensure_schema
 from app.models import (
     PixKey, PixTransaction, PixQRCode, PixDevolution,
-    PixClaim, PixSchedule, PixWebhook, PixLimit
+    PixWebhook, PixLimit
 )
 from app.brcode import (
     generate_brcode, parse_brcode, detect_key_type,
     format_key_for_dict, BRCodeParams, PixKeyType
 )
-from app.integrations.dict_client import dict_client, DictResponse
+from app.integrations.dict_client import dict_client
 from app.integrations.spi_client import (
-    spi_client, generate_e2e_id, SpiTransfer, SpiParticipant, SpiStatus
+    spi_client, generate_e2e_id, SpiTransfer, SpiParticipant
 )
 
 # Import API Schemas
-from app.api.schemas import (
-    CreatePixKeyRequest, PixKeyResponse, PixKeyListResponse,
-    CreatePixTransferRequest, PixTransferResponse, ResolveKeyResponse,
-    CreateStaticQRCodeRequest, CreateDynamicQRCodeRequest, QRCodeResponse
-)
-from app.api.schemas.key_schemas import PixKeyTypeEnum, PixKeyStatusEnum
-from app.api.schemas.transfer_schemas import (
-    PixTransactionTypeEnum, PixTransactionStatusEnum,
-    DevolutionRequest, PixTransactionListResponse
-)
-from app.api.schemas.qrcode_schemas import (
-    QRCodeTypeEnum, QRCodeStatusEnum, PayQRCodeRequest
-)
 
 # Logging
 logging.basicConfig(level=logging.INFO)
@@ -1039,7 +1025,7 @@ async def send_pix_transfer(
             transfer.amount,
             f"PIX para {payee_info['name']}"
         )
-    except Exception as e:
+    except Exception:
         tx.status = "REJECTED"
         tx.rejection_code = "AM04"
         tx.rejection_reason = "Saldo insuficiente"

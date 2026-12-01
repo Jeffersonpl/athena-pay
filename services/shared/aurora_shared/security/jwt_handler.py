@@ -5,16 +5,13 @@ JWT Handler - Secure token management with RS256/ES256 signatures.
 import os
 import time
 import uuid
-import httpx
 from typing import Optional, List, Dict, Any
 from dataclasses import dataclass, field
-from functools import lru_cache
 from datetime import datetime, timedelta
 
 import jwt
 from jwt import PyJWKClient
 from cryptography.hazmat.primitives import serialization
-from cryptography.hazmat.primitives.asymmetric import rsa, ec
 from pydantic import BaseModel
 
 

@@ -3,11 +3,14 @@ DDD Entity and Value Object base classes.
 """
 
 import uuid
-from abc import ABC, abstractmethod
+from abc import ABC
 from datetime import datetime
-from typing import Any, List, Optional, TypeVar, Generic
-from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Any, List, Optional
+from dataclasses import dataclass
 from pydantic import BaseModel
+
+if TYPE_CHECKING:
+    from .events import DomainEvent
 
 
 class ValueObject(BaseModel):

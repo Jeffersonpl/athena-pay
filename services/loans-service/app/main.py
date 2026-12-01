@@ -4,10 +4,9 @@ Complete credit scoring, loan management, and AI integration
 """
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel, Field, validator
-from typing import Optional, List, Dict
-from datetime import datetime, timedelta, date
-from decimal import Decimal
+from pydantic import BaseModel, Field
+from typing import Optional
+from datetime import datetime, timedelta
 import uuid
 import os
 import httpx
@@ -18,8 +17,7 @@ from app.models import (
     LoanInstallment, LoanPayment, LoanProduct, ScoreHistory
 )
 from app.scoring.engine import (
-    CreditScoringEngine, AccountData, ScoreResult,
-    get_rate_for_band, calculate_loan_terms
+    CreditScoringEngine, AccountData, get_rate_for_band, calculate_loan_terms
 )
 from app.ai.athena_client import AthenaClient
 
@@ -238,7 +236,7 @@ async def audit_log(action: str, entity_type: str, entity_id: str, data: dict):
                 },
                 timeout=5.0
             )
-    except:
+    except httpx.HTTPError:
         pass
 
 

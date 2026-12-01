@@ -4,7 +4,6 @@ Client for connecting to Athena's AI backend (Athena)
 """
 import os
 import httpx
-import json
 from typing import Optional, List, Dict, Any
 from dataclasses import dataclass, field
 from datetime import datetime

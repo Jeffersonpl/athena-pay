@@ -14,15 +14,12 @@ from datetime import datetime
 from typing import Optional, List, Dict, Any
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Header, Depends
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from app.athena.client import (
-    AthenaClient,
     ConversationContext,
-    Message,
-    MessageRole,
     athena_client
 )
 
@@ -350,7 +347,7 @@ async def analyze_fraud(request: FraudAnalysisRequest):
 async def summarize_transactions(
     customer_id: str,
     period: str = "month",
-    transactions: List[Dict[str, Any]] = []
+    transactions: List[Dict[str, Any]] = []  # noqa: B006 - FastAPI copies parameter defaults per request
 ):
     """
     Generate a summary of transactions for a period.

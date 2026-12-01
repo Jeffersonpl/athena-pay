@@ -3,10 +3,9 @@ Permission System - RBAC and ABAC authorization.
 """
 
 from enum import Enum
-from typing import List, Optional, Callable, Any
-from functools import wraps
+from typing import List
 
-from fastapi import HTTPException, Request, Depends
+from fastapi import HTTPException, Request
 
 
 class Permission(str, Enum):

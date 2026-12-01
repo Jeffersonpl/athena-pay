@@ -3,16 +3,16 @@ Prometheus Metrics Collection
 Production-ready metrics with automatic instrumentation
 """
 import time
-from typing import Optional, Callable, Dict, Any, List
+from typing import Optional, Callable, Any, List
 from functools import wraps
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
 try:
     from prometheus_client import (
-        Counter, Histogram, Gauge, Summary,
-        CollectorRegistry, generate_latest, CONTENT_TYPE_LATEST,
-        multiprocess, REGISTRY
+        Counter, Histogram, Gauge,
+        generate_latest, CONTENT_TYPE_LATEST,
+        REGISTRY
     )
     PROMETHEUS_AVAILABLE = True
 except ImportError:
@@ -452,7 +452,7 @@ def track_duration(metric_type: str = "http", **labels):
                     )
 
                 return result
-            except Exception as e:
+            except Exception:
                 duration = time.perf_counter() - start
 
                 if metric_type == "external":

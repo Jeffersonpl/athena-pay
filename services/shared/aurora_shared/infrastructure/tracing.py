@@ -201,6 +201,7 @@ class TracingManager:
         span_kind = kind or SpanKind.INTERNAL
         return self.tracer.start_as_current_span(
             name,
+            context=parent,
             kind=span_kind,
             attributes=attributes
         )
@@ -436,7 +437,8 @@ class TracingMiddleware:
                 "http.url": path,
                 "http.scheme": scope.get("scheme", "http"),
                 "http.host": headers.get("host", ""),
-            }
+            },
+            parent=context,
         ) as span:
             # Capture response status
             status_code = 500

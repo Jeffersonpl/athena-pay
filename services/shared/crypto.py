@@ -10,7 +10,7 @@ import hashlib
 import hmac
 import base64
 import secrets
-from typing import Optional, Tuple
+from typing import Optional
 from datetime import datetime
 
 # Environment-based encryption key (should come from KMS in production)
@@ -207,7 +207,7 @@ def decrypt_pii(ciphertext: str, master_key: Optional[str] = None) -> str:
         if ciphertext.startswith("DEV_ENC:"):
             return base64.b64decode(ciphertext[8:]).decode()
 
-        raise ValueError(f"Unknown ciphertext format")
+        raise ValueError("Unknown ciphertext format")
 
     except ImportError:
         # Fallback: base64 decoding

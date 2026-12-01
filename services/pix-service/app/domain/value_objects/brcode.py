@@ -3,8 +3,6 @@ BR Code (PIX EMV QR Code) Value Object
 """
 
 import crcmod
-from typing import Optional
-from dataclasses import dataclass
 
 import sys
 sys.path.insert(0, '/Users/jeffersonleite/Projetos/Synoryx/athena-visual-patched-tested-v4-merged-PATCHED17 (1) 2/services/shared')

@@ -5,9 +5,8 @@ Complete implementation with STR/COMPE integration architecture
 from fastapi import FastAPI, HTTPException, BackgroundTasks, Query, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, validator
-from typing import Optional, List
-from datetime import datetime, date, timedelta
-from decimal import Decimal
+from typing import Optional
+from datetime import datetime, timedelta
 import uuid
 import os
 import httpx
@@ -23,7 +22,7 @@ from app.banks_data import (
     DOC_MAX_AMOUNT, TED_START_TIME, TED_END_TIME
 )
 from app.integrations.str_client import STRClient, STRTransferRequest
-from app.integrations.compe_client import COMPEClient, DOCRequest
+from app.integrations.compe_client import COMPEClient
 
 # Initialize database
 ensure_schema()
@@ -245,7 +244,7 @@ async def audit_log(
                 },
                 timeout=5.0
             )
-    except:
+    except httpx.HTTPError:
         pass
 
 
@@ -326,16 +325,16 @@ def check_limits(
         if amount > float(limits.ted_per_transaction):
             return False, f"Amount exceeds per-transaction limit of R$ {limits.ted_per_transaction}"
         if float(limits.ted_used_today) + amount > float(limits.ted_daily):
-            return False, f"Daily TED limit exceeded"
+            return False, "Daily TED limit exceeded"
         if float(limits.ted_used_month) + amount > float(limits.ted_monthly):
-            return False, f"Monthly TED limit exceeded"
+            return False, "Monthly TED limit exceeded"
     else:
         if amount > float(limits.doc_per_transaction):
             return False, f"Amount exceeds DOC limit of R$ {limits.doc_per_transaction}"
         if float(limits.doc_used_today) + amount > float(limits.doc_daily):
-            return False, f"Daily DOC limit exceeded"
+            return False, "Daily DOC limit exceeded"
         if float(limits.doc_used_month) + amount > float(limits.doc_monthly):
-            return False, f"Monthly DOC limit exceeded"
+            return False, "Monthly DOC limit exceeded"
 
     return True, "OK"
 

@@ -3,11 +3,13 @@ Repository Pattern - Data access abstraction.
 """
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, Optional, List, Dict, Any
-from contextlib import asynccontextmanager
+from typing import TYPE_CHECKING, Generic, TypeVar, Optional, List, Dict
 
 from .entities import Entity, AggregateRoot
 from .specifications import Specification
+
+if TYPE_CHECKING:
+    from .events import EventBus
 
 
 T = TypeVar("T", bound=Entity)

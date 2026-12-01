@@ -3,7 +3,7 @@ Query Pattern - CQRS query handling.
 """
 
 from abc import ABC, abstractmethod
-from typing import Generic, TypeVar, Dict, Type, Optional, Any, List
+from typing import Generic, TypeVar, Dict, Type, Optional, Any
 from dataclasses import dataclass, field
 from datetime import datetime
 import uuid

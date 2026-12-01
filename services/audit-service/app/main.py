@@ -3,17 +3,16 @@ Athena Audit Service
 Centralized audit logging and security event tracking
 Compliant with BACEN and COAF requirements
 """
-from fastapi import FastAPI, HTTPException, Query, Header
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from typing import List, Optional, Dict, Any
 from datetime import datetime, timedelta
-from decimal import Decimal
 import uuid
 import hashlib
 import os
 
-from app.db import SessionLocal, ensure_schema, engine
+from app.db import SessionLocal, ensure_schema
 from app.models import AuditLog, SecurityEvent, AuditReport
 
 # Initialize database
@@ -534,7 +533,6 @@ def generate_compliance_report(request: ComplianceReportRequest):
     report_id = str(uuid.uuid4())
 
     with SessionLocal() as session:
-        from sqlalchemy import func
 
         # Gather data for the period
         logs = session.query(AuditLog).filter(
