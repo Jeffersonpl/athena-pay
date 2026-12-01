@@ -1,310 +1,279 @@
 # 🏦 Athena Pay
 
-**Plataforma Fintech Open Source para criação de bancos digitais e instituições de pagamento.**
+[![CI](https://github.com/Jeffersonpl/athena-pay/actions/workflows/ci.yml/badge.svg)](https://github.com/Jeffersonpl/athena-pay/actions/workflows/ci.yml)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+[![Commercial License](https://img.shields.io/badge/License-Commercial-green.svg)](#commercial-license)
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
-[![Commercial License](https://img.shields.io/badge/License-Commercial-green.svg)](#licença-comercial)
+**English** · [Português](#português)
 
----
+**Open-source fintech platform for building digital banks and payment institutions** — microservices for accounts,
+PIX, cards, boleto, wire transfers (TED/DOC), loans, KYC, compliance and LGPD, with web, admin and mobile front-ends.
 
-## 📋 Sobre o Projeto
+Built from more than 29 years of hands-on software development, with a focus on scalability, security and Brazilian
+regulatory requirements.
 
-Athena Pay é uma solução completa de infraestrutura fintech, desenvolvida com arquitetura de microserviços, que permite a criação de bancos digitais, fintechs e instituições de pagamento.
+## Project status
+The platform is under active development. Some services are complete; others are scaffolds waiting for contributors.
 
-O projeto nasceu da experiência prática de mais de 29 anos em desenvolvimento de software, com foco em escalabilidade, segurança e conformidade regulatória.
+| Status | Services |
+|---|---|
+| ✅ **Implemented** (domain logic, many endpoints) | `pix` · `loans` · `card` · `wire` (TED/DOC) · `boleto` · `compliance` · `kyc` · `accounts` · `lgpd` · `audit` · `ai` · `api-gateway` |
+| 🧩 **Early / scaffold** (health check or a few endpoints) | `payments` · `config` · `customer` · `statement` · `accounting` · `admin-api` · `affiliates` · `rewards` · `whatsapp` · `fx-crypto` · `simulators` |
 
----
+Good first contributions: pick a scaffold service and grow it with tests.
 
-## 🚀 Features
+## Features
+- **Core banking:** digital accounts, transfers (TED, PIX, P2P), statements, reconciliation.
+- **Payments:** PIX (QR code, copy-and-paste), boleto, cards (credit/debit, 3-D Secure), payment split.
+- **Credit:** loan products, scoring engine with AI assistance.
+- **Security:**
+  - JWT/OIDC with Keycloak;
+  - MFA;
+  - tokenization of sensitive data;
+  - KMS/HSM integration;
+  - rate limiting;
+  - audit logs;
+  - outbox pattern.
+- **Compliance:** KYC, AML / PLD-FT, LGPD service (consent, export, deletion), PCI-DSS guidelines.
+- **Infrastructure:**
+  - FastAPI microservices;
+  - event-driven (Kafka, RabbitMQ);
+  - Docker Compose and Helm charts;
+  - OpenTelemetry tracing and Prometheus metrics.
+- **Front-ends:** React web client (40+ pages), admin web, React Native mobile.
 
-### Core Banking
-- ✅ Gestão de contas digitais
-- ✅ Transferências (TED, PIX, P2P)
-- ✅ Gestão de cartões
-- ✅ Extrato e histórico de transações
-- ✅ Conciliação bancária
-
-### Pagamentos
-- ✅ Gateway de pagamentos
-- ✅ Boletos
-- ✅ PIX (QR Code, Copia e Cola)
-- ✅ Cartão de crédito/débito
-- ✅ Split de pagamentos
-
-### Segurança
-- ✅ Autenticação multi-fator (MFA)
-- ✅ Criptografia end-to-end
-- ✅ Tokenização de dados sensíveis
-- ✅ Audit logs
-- ✅ Fraud detection
-
-### Compliance
-- ✅ KYC (Know Your Customer)
-- ✅ AML (Anti-Money Laundering)
-- ✅ PLD/FT
-- ✅ LGPD ready
-- ✅ PCI-DSS guidelines
-
-### Infraestrutura
-- ✅ Arquitetura de microserviços
-- ✅ API RESTful
-- ✅ Webhooks
-- ✅ Event-driven architecture
-- ✅ Horizontal scaling
-
----
-
-## 🏗️ Arquitetura
-
+## Architecture
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                        ATHENA PAY                                │
-├─────────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐             │
-│  │ Web Client  │  │ Admin Web   │  │   Mobile    │             │
-│  │   (React)   │  │   (React)   │  │(React Native)│            │
-│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘             │
-│         └────────────────┼────────────────┘                     │
-│                          ▼                                      │
-│              ┌───────────────────────┐                          │
-│              │     API Gateway       │                          │
-│              │  (FastAPI + Keycloak) │                          │
-│              └───────────┬───────────┘                          │
-│                          │                                      │
-│  ┌───────────────────────┴───────────────────────────────────┐ │
-│  │              23 MICROSERVICES (FastAPI)                    │ │
-│  │                                                            │ │
-│  │  accounts  │  pix       │  cards     │  payments │  loans  │ │
-│  │  boleto    │  kyc       │  compliance│  lgpd     │  audit  │ │
-│  │  rewards   │  fx-crypto │  customer  │ accounting│ statement│ │
-│  │  wire      │  whatsapp  │  affiliates│ ai-service│  admin  │ │
-│  │  config    │  simulators│  api-gateway                     │ │
-│  └───────────────────────┬───────────────────────────────────┘ │
-│                          │                                      │
-│  ┌───────────────────────┴───────────────────────────────────┐ │
-│  │  PostgreSQL  │  Redis  │  Kafka  │  RabbitMQ              │ │
-│  └───────────────────────────────────────────────────────────┘ │
-└─────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│  Web client (React) · Admin web (React) · Mobile (RN)        │
+└───────────────────────────────┬──────────────────────────────┘
+                                ▼
+                ┌───────────────────────────────┐
+                │ API Gateway (FastAPI+Keycloak)│
+                └───────────────┬───────────────┘
+┌───────────────────────────────┴──────────────────────────────┐
+│ accounts · pix · card · payments · loans · boleto · kyc      │
+│ compliance · lgpd · audit · rewards · fx-crypto · customer   │
+│ accounting · statement · wire · whatsapp · affiliates · ai   │
+│ admin-api · config · simulators                              │
+└───────────────────────────────┬──────────────────────────────┘
+          PostgreSQL · Redis · Kafka · RabbitMQ
 ```
 
-### Frontend (42+ páginas)
+## Tech stack
+| Layer | Technologies |
+|---|---|
+| Backend | Python 3.11+, FastAPI, SQLAlchemy, Pydantic |
+| Front-end | React 18, TypeScript, Vite, React Native |
+| Auth | Keycloak 26, OAuth2/OIDC, JWT |
+| Messaging | Apache Kafka, RabbitMQ |
+| Data | PostgreSQL 15, Redis 7 |
+| Infra | Docker, Kubernetes (Helm), Nginx, Traefik |
+| CI | GitHub Actions: ruff, unit tests, Docker build of every service, Trivy |
 
-| Área | Páginas |
-|------|---------|
-| Core | Dashboard, Login, Landing (estilo C6 Bank) |
-| Contas | Accounts, Statement, Transfer |
-| Pagamentos | PIX, TED/DOC, Boleto, Payments |
-| Cartões | Cards, Virtual Card |
-| Investimentos | Renda Fixa, Fundos, Ações, Tesouro |
-| Seguros | Vida, Celular, Viagem, Auto, Residencial |
-| Extras | Cofrinhos, Recarga, Split, Rewards, Cripto, Câmbio |
-
----
-
-## 🛠️ Tech Stack
-
-| Camada | Tecnologias |
-|--------|-------------|
-| **Backend** | Python 3.11+, FastAPI, SQLAlchemy, Pydantic |
-| **Frontend** | React 18, TypeScript, Vite |
-| **Auth** | Keycloak 26.x, OAuth2/OIDC, JWT |
-| **Mensageria** | Apache Kafka, RabbitMQ |
-| **Database** | PostgreSQL 15, Redis 7 |
-| **Infraestrutura** | Docker, Kubernetes, Nginx, Traefik |
-| **CI/CD** | GitHub Actions |
-
----
-
-## 📦 Instalação
-
-### Pré-requisitos
-
-- Python 3.11+
-- Docker & Docker Compose
-- PostgreSQL 15+
-- Redis 7+
-- Node.js 18+ (para frontend)
-
-### Quick Start
+## Quick start (development)
+Requirements: Docker with Docker Compose. Node.js 18+ only if you work on the front-ends outside Docker.
 
 ```bash
-# Clone o repositório
 git clone https://github.com/Jeffersonpl/athena-pay.git
 cd athena-pay
-
-# Configure as variáveis de ambiente
 cp .env.example .env
-# Edite o .env com suas configurações
+docker compose -f docker-compose.dev.yml up -d --build
+```
+| | URL |
+|---|---|
+| Web client | http://localhost:5174 |
+| Admin | http://localhost:5173 |
+| API gateway | http://localhost:8080 |
+| Keycloak | http://localhost:8081 |
 
-# Suba os serviços com Docker Compose (DEV)
-docker-compose -f docker-compose.dev.yml up -d --build
+Development-only Keycloak users: `admin1` / `Passw0rd!` (roles `cto`, `user`) and `user1` / `Passw0rd!` (`user`).
+**Change them before exposing anything.**
 
-# Acesse:
-# Web:      http://localhost:5174
-# Admin:    http://localhost:5173
-# API:      http://localhost:8080
-# Keycloak: http://localhost:8081
+Checks:
+```bash
+ruff check services tests
+pytest tests/unit
+pytest tests/integration   # with the stack running
 ```
 
-### Usuários de Teste (Keycloak)
+## Documentation
+| Document | |
+|---|---|
+| [Setup](docs/SETUP.md) | Installation and configuration |
+| [Architecture](docs/ARCHITECTURE.md), [C4 model](docs/architecture/C4_MODEL.md), [DDD](docs/architecture/DDD_ARCHITECTURE.md) | Design decisions |
+| [API](docs/api/) ([OpenAPI](docs/api/openapi.yaml)) | Per-service API reference |
+| [Security](docs/architecture/SECURITY.md), [PCI / LGPD / COAF](docs/SECURITY/PCI_LGPD_COAF.md), [audit](docs/SECURITY_AUDIT.md) | Security practices |
+| [Production guide](docs/OPERACAO/PROD_GUIDE.md), [staging checklist](docs/OPERACAO/HML_CHECKLIST.md) | Operations |
 
-| Usuário | Senha | Roles |
-|---------|-------|-------|
-| admin1 | Passw0rd! | cto, user |
-| user1 | Passw0rd! | user |
+Most documents are in Portuguese.
 
----
+## License
+**Dual licensing.**
+- **Open source: [AGPL-3.0](LICENSE).**
+  - You may study, use, modify and distribute the code.
+  - If you run a modified version as a network service (SaaS), you must publish its source code under AGPL-3.0.
+  - Keep the copyright notices.
+- <a id="commercial-license"></a>**Commercial license.** Use Athena Pay in a closed-source product, for example in
+  production fintechs, white-label or commercial SaaS, without the AGPL obligations. Contact jefferson@jeffersonpl.dev.
 
-## 📚 Documentação
+## Disclaimer
+This software is provided **"as is", without warranty of any kind**. By using it you acknowledge that:
+1. **Regulatory compliance is your sole responsibility.** This includes the Brazilian Central Bank (BACEN), LGPD,
+   PCI-DSS, AML/CFT (PLD/FT) and any other rules in your jurisdiction.
+2. **Operating a financial or payment institution requires licenses.** This software grants none.
+3. **Bank integrations require more than this code.** PIX, TED and the Brazilian payment system (SPB) need Central
+   Bank certification, valid digital certificates and contracts with participating institutions.
+4. **You are responsible for security, data protection, audits and keeping the software up to date.**
+5. **The authors are not liable** for financial losses, data leaks, misuse, regulatory fines or any direct or indirect
+   damage.
 
-| Documento | Descrição |
-|-----------|-----------|
-| [API Reference](docs/api-reference.md) | Documentação completa da API |
-| [Architecture](docs/architecture.md) | Decisões arquiteturais |
-| [Security](docs/security.md) | Práticas de segurança |
-| [Deployment](docs/deployment.md) | Guia de deploy |
-| [Contributing](CONTRIBUTING.md) | Como contribuir |
+**Before production you must:**
+- run a full security audit and a penetration test;
+- get specialized legal advice;
+- obtain the required BACEN licenses;
+- set up backup, disaster recovery and incident management;
+- consider liability insurance.
 
----
+## Contributing
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and
+[SECURITY.md](SECURITY.md). Report vulnerabilities privately, never in a public issue.
 
-## ⚖️ Licenciamento
+## Roadmap
+Open Banking Brasil · investments module · CIP integration · FX module · mobile app · analytics dashboard ·
+growing the scaffold services listed above.
 
-Este projeto utiliza **licenciamento dual**:
-
-### 🆓 Licença Open Source (AGPL v3)
-
-O Athena Pay é disponibilizado sob a licença **GNU Affero General Public License v3.0 (AGPL-3.0)**.
-
-Isso significa que você pode:
-- ✅ Usar para estudo e aprendizado
-- ✅ Usar em projetos pessoais
-- ✅ Modificar o código
-- ✅ Distribuir suas modificações
-
-**Com as seguintes condições:**
-- ⚠️ Se você modificar e disponibilizar como serviço (SaaS), **deve abrir seu código fonte**
-- ⚠️ Deve manter os avisos de copyright
-- ⚠️ Deve licenciar trabalhos derivados sob AGPL v3
-
-### 💼 Licença Comercial
-
-Se você deseja usar o Athena Pay comercialmente **sem a obrigação de abrir seu código fonte**, oferecemos uma licença comercial.
-
-**A licença comercial é indicada para:**
-- Empresas que não desejam abrir seu código
-- Fintechs e bancos digitais em produção
-- White-label solutions
-- SaaS comercial
-
-**Entre em contato para licenciamento comercial:**
-- 📧 Email: [seu-email@dominio.com]
-- 💼 LinkedIn: [seu-linkedin]
+## Contact
+Jefferson Pereira:
+- [LinkedIn](https://www.linkedin.com/in/jefferson-leite-127a194b/)
+- jefferson@jeffersonpl.dev
 
 ---
 
-## ⚠️ DISCLAIMER - AVISO LEGAL IMPORTANTE
+## Português
 
-### Isenção de Responsabilidade
+**Plataforma fintech open source para criar bancos digitais e instituições de pagamento.** São microsserviços de:
+- contas e PIX;
+- cartões e boleto;
+- TED/DOC;
+- empréstimos;
+- KYC, compliance e LGPD.
 
+Inclui também front-ends web, admin e mobile.
+
+O projeto nasceu de mais de 29 anos de experiência prática em desenvolvimento de software, com foco em escala,
+segurança e regulação brasileira.
+
+### Situação do projeto
+A plataforma está em desenvolvimento ativo. Alguns serviços estão completos; outros são esqueletos esperando
+contribuição.
+
+| Situação | Serviços |
+|---|---|
+| ✅ **Implementado** (regra de negócio, várias rotas) | `pix` · `loans` · `card` · `wire` (TED/DOC) · `boleto` · `compliance` · `kyc` · `accounts` · `lgpd` · `audit` · `ai` · `api-gateway` |
+| 🧩 **Inicial / esqueleto** (só health check ou poucas rotas) | `payments` · `config` · `customer` · `statement` · `accounting` · `admin-api` · `affiliates` · `rewards` · `whatsapp` · `fx-crypto` · `simulators` |
+
+Boa primeira contribuição: escolha um serviço esqueleto e faça ele crescer, com testes.
+
+### Funcionalidades
+- **Core banking:** contas digitais, transferências (TED, PIX, P2P), extrato, conciliação.
+- **Pagamentos:** PIX (QR code, copia e cola), boleto, cartões (crédito/débito, 3-D Secure), split de pagamentos.
+- **Crédito:** produtos de empréstimo e motor de score com apoio de IA.
+- **Segurança:**
+  - JWT/OIDC com Keycloak;
+  - MFA;
+  - tokenização de dados sensíveis;
+  - integração com KMS/HSM;
+  - limite de requisições;
+  - logs de auditoria;
+  - padrão outbox.
+- **Compliance:** KYC, PLD/FT, serviço de LGPD (consentimento, exportação, exclusão), diretrizes PCI-DSS.
+- **Infraestrutura:**
+  - microsserviços FastAPI;
+  - arquitetura orientada a eventos (Kafka, RabbitMQ);
+  - Docker Compose e Helm;
+  - tracing OpenTelemetry e métricas Prometheus.
+- **Front-ends:** web em React (40+ páginas), admin web e mobile em React Native.
+
+### Começo rápido (desenvolvimento)
+Requisito: Docker com Docker Compose. Node.js 18+ só se for mexer nos front-ends fora do Docker.
+
+```bash
+git clone https://github.com/Jeffersonpl/athena-pay.git
+cd athena-pay
+cp .env.example .env
+docker compose -f docker-compose.dev.yml up -d --build
 ```
-ESTE SOFTWARE É FORNECIDO "COMO ESTÁ", SEM GARANTIA DE QUALQUER TIPO, 
-EXPRESSA OU IMPLÍCITA, INCLUINDO, MAS NÃO SE LIMITANDO ÀS GARANTIAS 
-DE COMERCIALIZAÇÃO, ADEQUAÇÃO A UM PROPÓSITO ESPECÍFICO E NÃO VIOLAÇÃO.
-```
 
-### Responsabilidades do Usuário
+Endereços:
+- web: http://localhost:5174
+- admin: http://localhost:5173
+- API: http://localhost:8080
+- Keycloak: http://localhost:8081
 
-Ao utilizar o Athena Pay, você reconhece e concorda que:
+Usuários do Keycloak, **só para desenvolvimento**:
+- `admin1` / `Passw0rd!`, com os papéis `cto` e `user`;
+- `user1` / `Passw0rd!`, com o papel `user`.
 
-1. **Compliance Regulatório**: É de **SUA TOTAL RESPONSABILIDADE** garantir conformidade com:
-   - Regulamentações do Banco Central do Brasil (BACEN)
-   - Lei Geral de Proteção de Dados (LGPD)
-   - Normas PCI-DSS para dados de cartão
-   - Normas de Prevenção à Lavagem de Dinheiro (PLD/FT)
-   - Demais regulamentações aplicáveis à sua jurisdição
+**Troque-os antes de expor qualquer coisa.**
 
-2. **Licenças e Autorizações**: A operação de instituições financeiras ou de pagamento requer **licenças específicas** junto aos órgãos reguladores. Este software **NÃO CONCEDE** tais licenças.
+Verificações:
+- `ruff check services tests`;
+- `pytest tests/unit`;
+- `pytest tests/integration`, com o ambiente no ar.
 
-3. **Segurança**: Você é responsável por:
-   - Implementar medidas de segurança adequadas
-   - Proteger dados sensíveis dos usuários
-   - Realizar auditorias de segurança
-   - Manter o software atualizado
+### Documentação
+- [Setup](docs/SETUP.md);
+- [Arquitetura](docs/ARCHITECTURE.md), [C4](docs/architecture/C4_MODEL.md) e [DDD](docs/architecture/DDD_ARCHITECTURE.md);
+- [API por serviço](docs/api/) e [OpenAPI](docs/api/openapi.yaml);
+- [Segurança](docs/architecture/SECURITY.md), [PCI / LGPD / COAF](docs/SECURITY/PCI_LGPD_COAF.md) e
+  [auditoria](docs/SECURITY_AUDIT.md);
+- [Guia de produção](docs/OPERACAO/PROD_GUIDE.md) e [checklist de homologação](docs/OPERACAO/HML_CHECKLIST.md).
 
-4. **Integrações Externas**: Integrações com sistemas bancários (PIX, TED, SPB) requerem:
-   - Homologação junto ao Banco Central
-   - Certificados digitais válidos
-   - Contratos com instituições participantes
+### Licenciamento
+**Licença dupla.**
+- **Open source: [AGPL-3.0](LICENSE).**
+  - Pode estudar, usar, modificar e distribuir.
+  - Se rodar uma versão modificada como serviço (SaaS), precisa publicar o código-fonte sob AGPL-3.0.
+  - Mantenha os avisos de copyright.
+- **Licença comercial.** Para usar o Athena Pay em produto de código fechado, sem as obrigações da AGPL: fintechs em
+  produção, white-label ou SaaS comercial. Contato: jefferson@jeffersonpl.dev.
 
-5. **Não Responsabilidade**: Os autores e mantenedores deste projeto **NÃO SÃO RESPONSÁVEIS** por:
-   - Perdas financeiras
-   - Vazamento de dados
-   - Uso indevido do software
-   - Multas ou penalidades regulatórias
-   - Danos diretos ou indiretos decorrentes do uso
+### Aviso legal
+Este software é fornecido **"como está", sem garantia de qualquer tipo**. Ao usá-lo, você reconhece que:
+1. **A conformidade regulatória é responsabilidade exclusivamente sua.** Isso inclui o Banco Central (BACEN), a LGPD,
+   o PCI-DSS, as normas de PLD/FT e demais regras da sua jurisdição.
+2. **Operar instituição financeira ou de pagamento exige licenças.** Este software não concede nenhuma.
+3. **As integrações bancárias exigem mais do que este código.** PIX, TED e o SPB exigem homologação no Banco Central,
+   certificados digitais válidos e contratos com instituições participantes.
+4. **A segurança é responsabilidade sua:** proteção de dados, auditorias e atualização do software.
+5. **Os autores não respondem** por perdas financeiras, vazamento de dados, uso indevido, multas regulatórias ou
+   danos diretos ou indiretos.
 
-### Uso em Ambiente de Produção
+**Antes de produção você deve:**
+- fazer auditoria de segurança completa e teste de invasão;
+- contratar consultoria jurídica especializada;
+- obter as licenças necessárias no BACEN;
+- implementar backup, recuperação de desastres e gestão de incidentes;
+- considerar um seguro de responsabilidade civil.
 
-⚠️ **ATENÇÃO**: Antes de utilizar em produção, você **DEVE**:
+### Contribuindo
+Contribuições são bem-vindas. Leia o [CONTRIBUTING.md](CONTRIBUTING.md) e o
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Vulnerabilidades devem ser reportadas em privado, conforme o
+[SECURITY.md](SECURITY.md).
 
-- [ ] Realizar auditoria completa de segurança
-- [ ] Implementar testes de penetração
-- [ ] Contratar consultoria jurídica especializada
-- [ ] Obter as licenças necessárias junto ao BACEN
-- [ ] Implementar política de backup e disaster recovery
-- [ ] Contratar seguro de responsabilidade civil
-- [ ] Estabelecer processo de gestão de incidentes
+### Roadmap
+- Open Banking Brasil;
+- módulo de investimentos;
+- integração com a CIP;
+- módulo de câmbio;
+- app mobile;
+- dashboard de análise;
+- evolução dos serviços esqueleto.
 
----
+### Contato
+Jefferson Pereira:
+- [LinkedIn](https://www.linkedin.com/in/jefferson-leite-127a194b/)
+- jefferson@jeffersonpl.dev
 
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Por favor, leia nosso [Guia de Contribuição](CONTRIBUTING.md) antes de submeter um PR.
-
-### Como Contribuir
-
-1. Fork o projeto
-2. Crie sua branch (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -m 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
-
-### Code of Conduct
-
-Este projeto adota um Código de Conduta. Ao participar, você concorda em respeitar seus termos.
-
----
-
-## 🙏 Agradecimentos
-
-- Comunidade Open Source
-- Todos os contribuidores
-
----
-
-## 📞 Contato
-
-- **Autor**: Jefferson Pereira
-- **LinkedIn**: https://www.linkedin.com/in/jefferson-leite-127a194b/
-- **Email**: jefferson@jeffersonpl.dev
-
----
-
-## 📈 Roadmap
-
-- [ ] Suporte a Open Banking Brasil
-- [ ] Módulo de Investimentos
-- [ ] Integração com CIP
-- [ ] Módulo de Câmbio
-- [ ] App Mobile (React Native)
-- [ ] Dashboard Analytics
-
----
-
-<p align="center">
-  Feito com ❤️ para a comunidade fintech brasileira
-</p>
-
-<p align="center">
-  <sub>Se este projeto te ajudou, considere dar uma ⭐️</sub>
-</p>
+<p align="center">Feito com ❤️ para a comunidade fintech brasileira · Made with ❤️ for the Brazilian fintech community</p>
