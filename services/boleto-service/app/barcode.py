@@ -63,19 +63,39 @@ def calculate_modulo10(number: str) -> int:
     return 10 - remainder
 
 
+FACTOR_BASE_DATE = date(1997, 10, 7)  # factor 1000 = 2000-07-03; 9999 = 2025-02-21
+FACTOR_CYCLE_DAYS = 9000                # FEBRABAN: on 2025-02-22 the factor restarted at 1000
+# When reading a factor back, pick the cycle whose date falls in this window around today.
+FACTOR_WINDOW_PAST_DAYS = 3000
+FACTOR_WINDOW_FUTURE_DAYS = 5999
+
+
 def format_due_date_factor(due_date: date) -> str:
     """
-    Calculate due date factor for boleto
-    Base date: 1997-10-07
+    Due date factor (4 digits) for the barcode.
+
+    Days since 1997-10-07, kept in 1000..9999: after 9999 (2025-02-21) it restarts at 1000 (2025-02-22).
     """
-    base_date = date(1997, 10, 7)
-    delta = (due_date - base_date).days
+    delta = (due_date - FACTOR_BASE_DATE).days
+    if delta < 1000:
+        raise ValueError(f"Due date {due_date} is before the factor range (2000-07-03)")
+    return str((delta - 1000) % FACTOR_CYCLE_DAYS + 1000).zfill(4)
 
-    # Handle dates after 2025-02-21 (factor 9999)
-    if delta > 9999:
-        delta = delta % 9000 + 1000
 
-    return str(delta).zfill(4)
+def due_date_from_factor(factor: int, today: date | None = None) -> date | None:
+    """
+    Due date for a factor. The factor repeats every 9000 days, so the date is the one that falls in the window
+    [today - 3000 days, today + 5999 days]. Factor 0 means "no due date".
+    """
+    if factor == 0:
+        return None
+    if not 1000 <= factor <= 9999:
+        raise ValueError(f"Invalid due date factor: {factor}")
+    today = today or date.today()
+    earliest = today.toordinal() - FACTOR_WINDOW_PAST_DAYS
+    first = FACTOR_BASE_DATE.toordinal() + factor
+    cycles = max(0, -(-(earliest - first) // FACTOR_CYCLE_DAYS))  # ceil division
+    return date.fromordinal(first + cycles * FACTOR_CYCLE_DAYS)
 
 
 def format_amount(amount: float) -> str:
@@ -199,16 +219,12 @@ def parse_digitable_line(digitable_line: str) -> dict:
 
     due_factor = int(field5[0:4])
     amount = int(field5[4:14]) / 100
-
-    # Calculate due date from factor
-    base_date = date(1997, 10, 7)
-    from datetime import timedelta
-    due_date = base_date + timedelta(days=due_factor)
+    due_date = due_date_from_factor(due_factor)
 
     return {
         "bank_code": bank_code,
         "currency": currency,
-        "due_date": due_date.isoformat(),
+        "due_date": due_date.isoformat() if due_date else None,
         "amount": amount,
         "general_dv": field4
     }
